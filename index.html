@@ -1,0 +1,96 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Voice to Text Converter</title>  
+    <style>  
+        body {  
+            font-family: Arial, sans-serif;  
+            margin: 0;  
+            padding: 20px;  
+            background-color: #f4f4f4;  
+        }  
+        h1 {  
+            color: #333;  
+        }  
+        #output {  
+            width: 100%;  
+            height: 150px;  
+            margin-top: 20px;  
+            padding: 10px;  
+            border: 1px solid #ccc;  
+            background-color: #fff;  
+        }  
+        button {  
+            margin-top: 10px;  
+            padding: 10px 20px;  
+            font-size: 16px;  
+            cursor: pointer;  
+        }  
+    </style>  
+</head>  
+<body>  
+    <h1>Voice to Text Conversion Application</h1>  
+    <select id="language-select">  
+        <option value="en-US">English</option>  
+        <option value="pt-BR">Portuguese</option>  
+        <option value="es-ES">Spanish</option>  
+    </select>  
+    <button id="start-btn">Start Listening</button>  
+    <button id="copy-btn">Copy Text</button>  
+    <div id="output" contenteditable="true"></div>  
+    <h2>Conversation History</h2>  
+    <div id="history"></div>  
+    <script>  
+        const output = document.getElementById('output');  
+        const historyDiv = document.getElementById('history');  
+        const languageSelect = document.getElementById('language-select');  
+        const startBtn = document.getElementById('start-btn');  
+        const copyBtn = document.getElementById('copy-btn');  
+        let recognition;  
+         
+        // Check for browser support  
+        if ('webkitSpeechRecognition' in window) {  
+            recognition = new webkitSpeechRecognition();  
+            recognition.continuous = true;  
+            recognition.interimResults = true;  
+             
+            recognition.onresult = function(event) {  
+                const transcript = Array.from(event.results)  
+                    .map(result => result[0])  
+                    .map(result => result.transcript)  
+                    .join('');  
+                output.innerText = transcript;  
+            };  
+             
+            recognition.onend = function() {  
+                alert('Voice recognition has stopped');  
+            };  
+         
+            startBtn.onclick = function() {  
+                recognition.lang = languageSelect.value;  
+                recognition.start();  
+                alert('Voice recognition started.');  
+            };  
+        } else {  
+            alert('Sorry, your browser does not support speech recognition.');  
+        }  
+         
+        copyBtn.onclick = function() {  
+            output.focus();  
+            document.execCommand('selectAll');  
+            document.execCommand('copy');  
+            alert('Text copied to clipboard');  
+        };  
+         
+        // Store conversation history  
+        output.addEventListener('input', function() {  
+            const text = output.innerText;  
+            const historyEntry = document.createElement('div');  
+            historyEntry.innerText = text;  
+            historyDiv.appendChild(historyEntry);  
+        });  
+    </script>  
+</body>  
+</html>
