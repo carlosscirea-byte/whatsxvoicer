@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        #weather { margin: 20px 0; }
+        .card { border: 1px solid #ccc; border-radius: 5px; padding: 15px; margin: 10px 0; }
+        .forecast { display: flex; overflow-x: auto; }
+        .day { min-width: 100px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Weather Dashboard</h1>
+    <input type="text" id="locationInput" placeholder="Enter location">
+    <button id="searchBtn">Search</button>
+    <div id="weather"></div>
+    <div id="forecast" class="forecast"></div>
+    <script>
+        const apiKey = 'YOUR_API_KEY';
+        const weatherDiv = document.getElementById('weather');
+        const forecastDiv = document.getElementById('forecast');
+        const searchBtn = document.getElementById('searchBtn');
+        const locationInput = document.getElementById('locationInput');
+
+        function fetchWeather(location) {
+            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${apiKey}&units=metric`)
+                .then(response => response.json())
+                .then(data => {
+                    const { main, wind, weather } = data;
+                    weatherDiv.innerHTML = `<div class='card'>
+                        <h2>Weather in ${location}</h2>
+                        <p>Temperature: ${main.temp}°C</p>
+                        <p>Humidity: ${main.humidity}%</p>
+                        <p>Wind Speed: ${wind.speed} m/s</p>
+                        <p>Condition: ${weather[0].description}</p>
+                    </div>`;
+                    fetchForecast(location);
+                });
+        }
+
+        function fetchForecast(location) {
+            fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${location}&appid=${apiKey}&units=metric`)
+                .then(response => response.json())
+                .then(data => {
+                    forecastDiv.innerHTML = '';
+                    data.list.forEach((item, index) => {
+                        if (index % 8 === 0) { // Get 5-day intervals
+                            const date = new Date(item.dt * 1000);
+                            forecastDiv.innerHTML += `<div class='day card'>
+                                <h3>${date.toLocaleDateString()}</h3>
+                                <p>Temp: ${item.main.temp}°C</p>
+                                <p>Condition: ${item.weather[0].description}</p>
+                            </div>`;
+                        }
+                    });
+                });
+        }
+
+        searchBtn.onclick = () => {
+            const location = locationInput.value;
+            fetchWeather(location);
+        };
+
+        // Geolocation support
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                fetchWeather(`lat=${lat}&lon=${lon}`);
+            }, () => { alert('Geolocation is not enabled for this browser or the location retrieval failed.'); });
+        }
+    </script>
+</body>
+</html>
