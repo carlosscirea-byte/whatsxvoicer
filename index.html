@@ -1,96 +1,90 @@
-<!DOCTYPE html>  
-<html lang="en">  
-<head>  
-    <meta charset="UTF-8">  
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-    <title>Voice to Text Converter</title>  
-    <style>  
-        body {  
-            font-family: Arial, sans-serif;  
-            margin: 0;  
-            padding: 20px;  
-            background-color: #f4f4f4;  
-        }  
-        h1 {  
-            color: #333;  
-        }  
-        #output {  
-            width: 100%;  
-            height: 150px;  
-            margin-top: 20px;  
-            padding: 10px;  
-            border: 1px solid #ccc;  
-            background-color: #fff;  
-        }  
-        button {  
-            margin-top: 10px;  
-            padding: 10px 20px;  
-            font-size: 16px;  
-            cursor: pointer;  
-        }  
-    </style>  
-</head>  
-<body>  
-    <h1>Voice to Text Conversion Application</h1>  
-    <select id="language-select">  
-        <option value="en-US">English</option>  
-        <option value="pt-BR">Portuguese</option>  
-        <option value="es-ES">Spanish</option>  
-    </select>  
-    <button id="start-btn">Start Listening</button>  
-    <button id="copy-btn">Copy Text</button>  
-    <div id="output" contenteditable="true"></div>  
-    <h2>Conversation History</h2>  
-    <div id="history"></div>  
-    <script>  
-        const output = document.getElementById('output');  
-        const historyDiv = document.getElementById('history');  
-        const languageSelect = document.getElementById('language-select');  
-        const startBtn = document.getElementById('start-btn');  
-        const copyBtn = document.getElementById('copy-btn');  
-        let recognition;  
-         
-        // Check for browser support  
-        if ('webkitSpeechRecognition' in window) {  
-            recognition = new webkitSpeechRecognition();  
-            recognition.continuous = true;  
-            recognition.interimResults = true;  
-             
-            recognition.onresult = function(event) {  
-                const transcript = Array.from(event.results)  
-                    .map(result => result[0])  
-                    .map(result => result.transcript)  
-                    .join('');  
-                output.innerText = transcript;  
-            };  
-             
-            recognition.onend = function() {  
-                alert('Voice recognition has stopped');  
-            };  
-         
-            startBtn.onclick = function() {  
-                recognition.lang = languageSelect.value;  
-                recognition.start();  
-                alert('Voice recognition started.');  
-            };  
-        } else {  
-            alert('Sorry, your browser does not support speech recognition.');  
-        }  
-         
-        copyBtn.onclick = function() {  
-            output.focus();  
-            document.execCommand('selectAll');  
-            document.execCommand('copy');  
-            alert('Text copied to clipboard');  
-        };  
-         
-        // Store conversation history  
-        output.addEventListener('input', function() {  
-            const text = output.innerText;  
-            const historyEntry = document.createElement('div');  
-            historyEntry.innerText = text;  
-            historyDiv.appendChild(historyEntry);  
-        });  
-    </script>  
-</body>  
-</html>
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/DELL/Downloads/gemini-code-1778066080662.html -->
+<html lang="pt-br"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar de Dólar - Carlos Scirea</title>
+    <script src="./index_files/saved_resource"></script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mb-1{margin-bottom:0.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.h-screen{height:100vh}.w-full{width:100%}.max-w-md{max-width:28rem}.items-center{align-items:center}.justify-center{justify-content:center}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-zinc-700{--tw-border-opacity:1;border-color:rgb(63 63 70 / var(--tw-border-opacity, 1))}.bg-yellow-600{--tw-bg-opacity:1;background-color:rgb(202 138 4 / var(--tw-bg-opacity, 1))}.bg-zinc-800{--tw-bg-opacity:1;background-color:rgb(39 39 42 / var(--tw-bg-opacity, 1))}.bg-zinc-900{--tw-bg-opacity:1;background-color:rgb(24 24 27 / var(--tw-bg-opacity, 1))}.p-3{padding:0.75rem}.p-8{padding:2rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.tracking-widest{letter-spacing:0.1em}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-yellow-500:hover{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.focus\:border-green-500:focus{--tw-border-opacity:1;border-color:rgb(34 197 94 / var(--tw-border-opacity, 1))}.focus\:border-red-500:focus{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}</style></head>
+<body class="bg-zinc-900 text-white font-sans flex items-center justify-center h-screen">
+
+    <div class="bg-zinc-800 p-8 rounded-2xl shadow-2xl border border-zinc-700 w-full max-w-md">
+        <h1 class="text-2xl font-bold mb-6 text-center text-yellow-500">Radar USDC/BRL</h1>
+        
+        <div class="text-center mb-8">
+            <span class="text-sm text-zinc-400 uppercase tracking-widest">Cotação Atual</span>
+            <div id="price" class="text-5xl font-mono font-bold mt-2">R$ 4.89</div>
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs text-zinc-500 mb-1">ALERTA DE COMPRA (R$)</label>
+                <input type="number" id="buyTarget" step="0.01" value="5.00" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-3 text-green-400 focus:outline-none focus:border-green-500">
+            </div>
+            <div>
+                <label class="block text-xs text-zinc-500 mb-1">ALERTA DE VENDA (R$)</label>
+                <input type="number" id="sellTarget" step="0.01" value="5.20" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-3 text-red-400 focus:outline-none focus:border-red-500">
+            </div>
+            <button onclick="ativarAlertas()" id="btnAlert" class="w-full bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-3 rounded-lg transition-all">
+                ATIVAR RADAR
+            </button>
+        </div>
+        
+        <p id="status" class="text-center text-xs mt-4 text-zinc-500 text-italic">Aguardando ativação...</p>
+    </div>
+
+    <script>
+        let precoAtual = 0;
+        let radarAtivo = false;
+
+        async function fetchPrice() {
+            try {
+                const response = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=USDTBRL');
+                const data = await response.json();
+                precoAtual = parseFloat(data.price);
+                document.getElementById('price').innerText = `R$ ${precoAtual.toFixed(2)}`;
+                
+                if (radarAtivo) {
+                    checarLimites();
+                }
+            } catch (error) {
+                console.error("Erro ao buscar preço:", error);
+            }
+        }
+
+        function checarLimites() {
+            const compra = parseFloat(document.getElementById('buyTarget').value);
+            const venda = parseFloat(document.getElementById('sellTarget').value);
+
+            if (precoAtual <= compra) {
+                notificar("HORA DE COMPRAR!", `O dólar caiu para R$ ${precoAtual.toFixed(2)}`);
+            } else if (precoAtual >= venda) {
+                notificar("HORA DE VENDER!", `O dólar subiu para R$ ${precoAtual.toFixed(2)}`);
+            }
+        }
+
+        function notificar(titulo, msg) {
+            if (Notification.permission === "granted") {
+                new Notification(titulo, { body: msg });
+                // Toca um bipe simples
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                oscillator.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.5);
+            }
+        }
+
+        function ativarAlertas() {
+            Notification.requestPermission();
+            radarAtivo = true;
+            document.getElementById('btnAlert').innerText = "RADAR OPERANTE";
+            document.getElementById('btnAlert').classList.replace('bg-yellow-600', 'bg-green-600');
+            document.getElementById('status').innerText = "Monitorando Binance 24/7...";
+        }
+
+        setInterval(fetchPrice, 3000); // Atualiza a cada 3 segundos
+        fetchPrice();
+    </script>
+
+</body></html>
